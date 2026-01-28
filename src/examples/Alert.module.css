@@ -1,0 +1,13 @@
+.alert {
+  padding: 16px;
+  color: white;
+  margin-bottom: 10px;
+}
+
+.success {
+  background-color: brown;
+}
+
+.error {
+  background-color: blue;
+}
