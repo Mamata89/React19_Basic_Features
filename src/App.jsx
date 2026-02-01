@@ -26,6 +26,13 @@ import { CounterWithReducer } from "./examples_hooks/CounterUseReducer";
 import { ExampleHook } from "./examples_hooks/example";
 import { ShoppingCartWithReducer } from "./examples_hooks/ShoppingCartWithReducer";
 import { ShoppingCartEx } from "./examples_hooks/ShoppinCartWithoutReducer";
+import { CounterWithInit } from "./examples_hooks/CounterWithInit";
+import { CustomCounter } from "./examples_hooks/CustomCounter";
+import { Header } from "./example_context/Header";
+import { UserContext } from "./example_context/UserContext";
+import { UserContextProvider } from "./example_context/UserContextProvider";
+import { StopWatch } from "./example_ref/StopWatch";
+import { FocusInput } from "./examples_hooks/FocusInput";
 
 function App() {
   const [count, setCount] = useState(0);
@@ -51,6 +58,12 @@ function App() {
       price: 11000,
     },
   ];
+
+  const contextUser = {
+    name: "Bruce Wayne",
+    role: "admin",
+    theme: "dark",
+  };
   return (
     <>
       {/* <Hello />
@@ -97,7 +110,23 @@ function App() {
       {/* <ExampleHook /> */}
       {/* <ShoppingCartWithReducer /> */}
 
-      <ShoppingCartEx />
+      {/* <ShoppingCartEx /> */}
+
+      {/* <CounterWithInit /> */}
+      {/* <CustomCounter /> */}
+      {/* <UserContext value={contextUser}>
+        <Header />
+      </UserContext> */}
+      {/* <UserContextProvider>
+        <div>
+          <h1>Dashboard</h1>
+          <Header />
+        </div>
+      </UserContextProvider> */}
+
+      {/* <StopWatch /> */}
+
+      <FocusInput />
     </>
   );
 }

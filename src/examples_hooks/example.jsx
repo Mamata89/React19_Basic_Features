@@ -1,28 +1,26 @@
-import { act, useReducer, useState } from "react";
-
-const initialCount = 0;
-
-const reducer = (state, action) => {
-  switch (action) {
-    case "increment":
-      return state + 1;
-    case "decrement":
-      return state - 1;
-    case "reset":
-      return initialCount;
-    default:
-      return state;
-  }
-};
+import { useRef, useState } from "react";
 
 export const ExampleHook = () => {
-  const [count, dispatch] = useReducer(reducer, initialCount);
+  const [time, setTime] = useState(0);
+  const inputValRef = useRef(null);
+
+  const start = () => {
+    inputValRef.current = setInterval(() => {
+      setTime((prev) => {
+        prev + 1;
+      });
+    }, 1000);
+  };
+
+  const stop = () => {
+    clearInterval(inputValRef.current);
+  };
+
   return (
     <>
-      <h2>Count: {count}</h2>
-      <button onClick={() => dispatch("increment")}>Increment</button>
-      <button onClick={() => dispatch("decrement")}>Decrement</button>
-      <button onClick={() => dispatch("reset")}>Reset</button>
+      <h2>Time: {time}</h2>
+      <button onClick={start}>Start</button>
+      <button onClick={stop}>Stop</button>
     </>
   );
 };
